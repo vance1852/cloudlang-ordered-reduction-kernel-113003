@@ -1,0 +1,85 @@
+{
+  "targets": {
+    "fast": {
+      "precision": "f32",
+      "fused": true
+    },
+    "strict": {
+      "precision": "f64",
+      "fused": false
+    }
+  },
+  "rows": {
+    "A": [
+      16777216,
+      1,
+      -16777216
+    ],
+    "B": [
+      0.75,
+      0,
+      0
+    ],
+    "C": [
+      4,
+      0,
+      0
+    ],
+    "D": [
+      -0.0,
+      0.0,
+      0
+    ]
+  },
+  "events": [
+    {
+      "device": "fast",
+      "kind": "partial",
+      "shard": "s1",
+      "keys": [
+        "A",
+        "C"
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "device": "fast",
+      "kind": "partial",
+      "shard": "s2",
+      "keys": [
+        "B"
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "device": "fast",
+      "kind": "missing",
+      "shard": "s2",
+      "keys": [
+        "D"
+      ]
+    },
+    {
+      "device": "strict",
+      "kind": "partial",
+      "shard": "r1",
+      "keys": [
+        "A",
+        "B"
+      ],
+      "order": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

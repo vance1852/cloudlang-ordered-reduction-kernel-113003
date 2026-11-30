@@ -1,0 +1,3 @@
+score row = reduce add each product(row.value, row.weight);
+contract score numeric f64; allow reorder if rank-stable;
+rank top 2 by score desc, key asc; missing incomplete; nan reject; signed-zero equal;
